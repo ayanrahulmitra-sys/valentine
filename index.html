@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb3b3, #ffd6d6);
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+  }
+
+  .card {
+    width: min(420px, 90vw);
+    padding: 28px 24px 40px;
+    background: white;
+    border-radius: 26px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: clamp(22px, 5vw, 30px);
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    top: 0;
+    z-index: 2;
+  }
+
+  #yes:hover {
+    transform: translateX(-50%) scale(1.08);
+  }
+
+  #no {
+    background: #f2f2f2;
+    color: #555;
+    top: 60px;
+    pointer-events: none; /* NEVER clickable */
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-120vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <div class="buttons" id="buttonArea">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 💔</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const area = document.getElementById("buttonArea");
+  const dangerPadding = 40; // invisible buffer around NO
+
+  function moveNoButton() {
+    const maxX = area.clientWidth - noBtn.offsetWidth;
+    const maxY = area.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = "none";
+  }
+
+  document.addEventListener("mousemove", e => {
+    const rect = noBtn.getBoundingClientRect();
+
+    const paddedZone = {
+      left: rect.left - dangerPadding,
+      right: rect.right + dangerPadding,
+      top: rect.top - dangerPadding,
+      bottom: rect.bottom + dangerPadding
+    };
+
+    const insideDangerZone =
+      e.clientX > paddedZone.left &&
+      e.clientX < paddedZone.right &&
+      e.clientY > paddedZone.top &&
+      e.clientY < paddedZone.bottom;
+
+    if (insideDangerZone) {
+      moveNoButton();
+    }
+  });
+
+  document.getElementById("yes").onclick = () => {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        background: linear-gradient(135deg, #ffb3b3, #ffd6d6);
+        padding:20px;
+      ">
+        <h1 style="
+          color:white;
+          font-size:clamp(26px,6vw,48px);
+          line-height:1.4;
+        ">
+          Best decision ever! 😍💖<br><br>
+
+          You just made my day, booboo! ❤️<br>
+          Cannot wait to spend it with you.<br><br>
+
+          My heart is so full right now! 🥰<br>
+          Looking forward to our date 💕<br><br>
+
+          Yours always,<br>
+          Boosboos! 💌
+        </h1>
+      </div>
+    `;
+  };
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 14 + Math.random() * 18 + "px";
+    heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+
+  setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
